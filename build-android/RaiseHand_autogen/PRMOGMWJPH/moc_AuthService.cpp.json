@@ -1,0 +1,825 @@
+{
+    "classes": [
+        {
+            "className": "AuthService",
+            "methods": [
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "login",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "password",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "remember",
+                            "type": "bool"
+                        }
+                    ],
+                    "name": "login",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "login",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "password",
+                            "type": "QString"
+                        }
+                    ],
+                    "isCloned": true,
+                    "name": "login",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "name": "logout",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "restoreSession",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "currentPassword",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "newPassword",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "repeatPassword",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "changePassword",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "newPassword",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "repeatPassword",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "setNewPassword",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "password",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "repeat",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "savePasswordDraft",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "city",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "inviteCode",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "applySchool",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "city",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "school",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "applyWork",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "raw",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "formatInvite",
+                    "returnType": "QString"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "query",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "limit",
+                            "type": "int"
+                        }
+                    ],
+                    "name": "citySuggestions",
+                    "returnType": "QStringList"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "query",
+                            "type": "QString"
+                        }
+                    ],
+                    "isCloned": true,
+                    "name": "citySuggestions",
+                    "returnType": "QStringList"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "city",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "query",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "limit",
+                            "type": "int"
+                        }
+                    ],
+                    "name": "schoolSuggestions",
+                    "returnType": "QStringList"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "city",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "query",
+                            "type": "QString"
+                        }
+                    ],
+                    "isCloned": true,
+                    "name": "schoolSuggestions",
+                    "returnType": "QStringList"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "path",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "setProofPath",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "submitTeacherProof",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "name": "checkTeacherProofStatus",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "contact",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "sendRegistrationCode",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "targetPublicId",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "reason",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "details",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "sendReport",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "message",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "sendSupport",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "name": "pollPhoneCall",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "code",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "completeRegistration",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "password",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "repeat",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "registerWithPassword",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "query",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "limit",
+                            "type": "int"
+                        },
+                        {
+                            "name": "byNickname",
+                            "type": "bool"
+                        }
+                    ],
+                    "name": "searchUsers",
+                    "returnType": "QVariantList"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "query",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "limit",
+                            "type": "int"
+                        }
+                    ],
+                    "isCloned": true,
+                    "name": "searchUsers",
+                    "returnType": "QVariantList"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "query",
+                            "type": "QString"
+                        }
+                    ],
+                    "isCloned": true,
+                    "name": "searchUsers",
+                    "returnType": "QVariantList"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "address",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "alias",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "addContactByAddress",
+                    "returnType": "int"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "publicId",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "addContactByPublicId",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "name": "deleteAccount",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "months",
+                            "type": "int"
+                        }
+                    ],
+                    "name": "setInactiveDeleteMonths",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "targetUserId",
+                            "type": "int"
+                        }
+                    ],
+                    "name": "rememberSearchUser",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "limit",
+                            "type": "int"
+                        }
+                    ],
+                    "name": "searchHistory",
+                    "returnType": "QVariantList"
+                },
+                {
+                    "access": "public",
+                    "isCloned": true,
+                    "name": "searchHistory",
+                    "returnType": "QVariantList"
+                },
+                {
+                    "access": "public",
+                    "name": "clearSearchHistory",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "limit",
+                            "type": "int"
+                        }
+                    ],
+                    "name": "listAccounts",
+                    "returnType": "QVariantList"
+                },
+                {
+                    "access": "public",
+                    "isCloned": true,
+                    "name": "listAccounts",
+                    "returnType": "QVariantList"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "status",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "updateStatusText",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "name": "myProfile",
+                    "returnType": "QVariantMap"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "firstName",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "lastName",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "nickname",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "contact",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "status",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "updateMyProfile",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "sourceUrl",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "setMyAvatar",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "name": "clearMyAvatar",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "name": "syncSelfPrivacy",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "accountCard",
+                    "returnType": "QVariantMap"
+                },
+                {
+                    "access": "public",
+                    "name": "acceptTerms",
+                    "returnType": "bool"
+                }
+            ],
+            "object": true,
+            "properties": [
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 0,
+                    "name": "lastError",
+                    "notify": "lastErrorChanged",
+                    "read": "lastError",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 1,
+                    "name": "infoMessage",
+                    "notify": "infoMessageChanged",
+                    "read": "infoMessage",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 2,
+                    "name": "myAvatarUrl",
+                    "notify": "avatarChanged",
+                    "read": "myAvatarUrl",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 3,
+                    "name": "draftRole",
+                    "notify": "draftChanged",
+                    "read": "draftRole",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false,
+                    "write": "setDraftRole"
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 4,
+                    "name": "draftFirstName",
+                    "notify": "draftChanged",
+                    "read": "draftFirstName",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false,
+                    "write": "setDraftFirstName"
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 5,
+                    "name": "draftLastName",
+                    "notify": "draftChanged",
+                    "read": "draftLastName",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false,
+                    "write": "setDraftLastName"
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 6,
+                    "name": "draftCity",
+                    "notify": "draftChanged",
+                    "read": "draftCity",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false,
+                    "write": "setDraftCity"
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 7,
+                    "name": "draftInvite",
+                    "notify": "draftChanged",
+                    "read": "draftInvite",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false,
+                    "write": "setDraftInvite"
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 8,
+                    "name": "draftClassName",
+                    "notify": "draftChanged",
+                    "read": "draftClassName",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 9,
+                    "name": "draftSchoolName",
+                    "notify": "draftChanged",
+                    "read": "draftSchoolName",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false,
+                    "write": "setDraftSchoolName"
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 10,
+                    "name": "draftContactValue",
+                    "notify": "draftChanged",
+                    "read": "draftContactValue",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 11,
+                    "name": "proofFileName",
+                    "notify": "draftChanged",
+                    "read": "proofFileName",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 12,
+                    "name": "teacherApproved",
+                    "notify": "draftChanged",
+                    "read": "teacherApproved",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "bool",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 13,
+                    "name": "codeSent",
+                    "notify": "draftChanged",
+                    "read": "codeSent",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "bool",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 14,
+                    "name": "lastDevCode",
+                    "notify": "infoMessageChanged",
+                    "read": "lastDevCode",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 15,
+                    "name": "callPhone",
+                    "notify": "draftChanged",
+                    "read": "callPhone",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 16,
+                    "name": "callPhoneAlt",
+                    "notify": "draftChanged",
+                    "read": "callPhoneAlt",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 17,
+                    "name": "callConfirmed",
+                    "notify": "draftChanged",
+                    "read": "callConfirmed",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "bool",
+                    "user": false
+                }
+            ],
+            "qualifiedClassName": "AuthService",
+            "signals": [
+                {
+                    "access": "public",
+                    "name": "lastErrorChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "infoMessageChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "avatarChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "draftChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "loginSucceeded",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "reason",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "loginFailed",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "registered",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QObject"
+                }
+            ]
+        }
+    ],
+    "inputFile": "AuthService.hpp",
+    "outputRevision": 68
+}

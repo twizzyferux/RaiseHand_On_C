@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "skills": {
+    "liquid-glass-css": {
+      "source": "TurtIeSocks/agent-skills",
+      "commit": "75fcb3814422af2a94d93b6f42b08d50c14b502c",
+      "sourceType": "github",
+      "skillPath": "liquid-glass-css/SKILL.md",
+      "computedHash": "47f69f50f6c8a1d7015935e69bf651d367d69a6e6eae9a6c2db3e920438ba3bd"
+    },
+    "liquid-glass-design": {
+      "source": "affaan-m/ECC",
+      "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "sourceType": "github",
+      "skillPath": "skills/liquid-glass-design/SKILL.md",
+      "computedHash": "2f9186dd3f5f8a9f480e90986c926aac0f3584f67b7dc9f20d90ddb874745b8f"
+    }
+  }
+}

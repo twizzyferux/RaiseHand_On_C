@@ -1,0 +1,47 @@
+{
+    "classes": [
+        {
+            "className": "GifDecoder",
+            "object": true,
+            "qualifiedClassName": "GifDecoder",
+            "signals": [
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "image",
+                            "type": "QImage"
+                        }
+                    ],
+                    "name": "frameReady",
+                    "returnType": "void"
+                }
+            ],
+            "slots": [
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "path",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "ticket",
+                            "type": "int"
+                        }
+                    ],
+                    "name": "startFile",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QObject"
+                }
+            ]
+        }
+    ],
+    "inputFile": "GifView.cpp",
+    "outputRevision": 68
+}

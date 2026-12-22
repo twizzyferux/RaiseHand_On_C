@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="/">
+    <file alias="/qt/qml/RaiseHand">D:/school_messenger_plain/raisehand_qt/build-android/RaiseHand</file>
+
+  </qresource>
+</RCC>

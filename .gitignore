@@ -1,0 +1,8 @@
+build/
+cmake-build-*/
+.qt/
+.qml*
+*.user
+*.autosave
+CMakeLists.txt.user*
+.DS_Store

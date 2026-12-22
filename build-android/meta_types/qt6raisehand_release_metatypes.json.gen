@@ -1,0 +1,3800 @@
+[
+    {
+        "classes": [
+            {
+                "className": "Application",
+                "methods": [
+                    {
+                        "access": "public",
+                        "name": "previewIncomingSound",
+                        "returnType": "QString"
+                    },
+                    {
+                        "access": "public",
+                        "name": "playOutgoingSound",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "applyPresentation",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "listAppIcons",
+                        "returnType": "QVariantList"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "key",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "appIconPath",
+                        "returnType": "QString"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "key",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "setAppIcon",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "path",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "localFileUrl",
+                        "returnType": "QString"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "text",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "copyText",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "action",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "logEvent",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "lines",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "logTail",
+                        "returnType": "QString"
+                    },
+                    {
+                        "access": "public",
+                        "isCloned": true,
+                        "name": "logTail",
+                        "returnType": "QString"
+                    },
+                    {
+                        "access": "public",
+                        "name": "startSync",
+                        "returnType": "void"
+                    }
+                ],
+                "object": true,
+                "properties": [
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "index": 0,
+                        "name": "session",
+                        "read": "session",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "Session*",
+                        "user": false
+                    },
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "index": 1,
+                        "name": "auth",
+                        "read": "auth",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "AuthService*",
+                        "user": false
+                    },
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "index": 2,
+                        "name": "chat",
+                        "read": "chat",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "ChatService*",
+                        "user": false
+                    },
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "index": 3,
+                        "name": "call",
+                        "read": "call",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "CallService*",
+                        "user": false
+                    },
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "index": 4,
+                        "name": "gallery",
+                        "read": "gallery",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "GalleryService*",
+                        "user": false
+                    },
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "index": 5,
+                        "name": "prefs",
+                        "read": "prefs",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "PrefsStore*",
+                        "user": false
+                    },
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "index": 6,
+                        "name": "chats",
+                        "read": "chats",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "ChatListModel*",
+                        "user": false
+                    },
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "index": 7,
+                        "name": "messages",
+                        "read": "messages",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "MessageListModel*",
+                        "user": false
+                    },
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "index": 8,
+                        "name": "groups",
+                        "read": "groups",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "GroupListModel*",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 9,
+                        "name": "ready",
+                        "notify": "readyChanged",
+                        "read": "ready",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false
+                    },
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "index": 10,
+                        "name": "fontFamily",
+                        "read": "fontFamily",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 11,
+                        "name": "activeFps",
+                        "notify": "presentationChanged",
+                        "read": "activeFps",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 12,
+                        "name": "online",
+                        "notify": "onlineChanged",
+                        "read": "online",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "Application",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "readyChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "presentationChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "onlineChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "Application.hpp",
+        "outputRevision": 68
+    },
+    {
+        "classes": [
+            {
+                "className": "NoticeBoard",
+                "object": true,
+                "qualifiedClassName": "NoticeBoard",
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "NoticeBoard.hpp",
+        "outputRevision": 68
+    },
+    {
+        "classes": [
+            {
+                "className": "ChatListModel",
+                "methods": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "row",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "get",
+                        "returnType": "QVariantMap"
+                    }
+                ],
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 0,
+                        "name": "count",
+                        "notify": "countChanged",
+                        "read": "rowCount",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "ChatListModel",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "countChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QAbstractListModel"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "ChatListModel.hpp",
+        "outputRevision": 68
+    },
+    {
+        "classes": [
+            {
+                "className": "GroupListModel",
+                "methods": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "row",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "get",
+                        "returnType": "QVariantMap"
+                    }
+                ],
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 0,
+                        "name": "count",
+                        "notify": "countChanged",
+                        "read": "rowCount",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "GroupListModel",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "countChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QAbstractListModel"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "GroupListModel.hpp",
+        "outputRevision": 68
+    },
+    {
+        "classes": [
+            {
+                "className": "MessageListModel",
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 0,
+                        "name": "count",
+                        "notify": "countChanged",
+                        "read": "rowCount",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "MessageListModel",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "countChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QAbstractListModel"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "MessageListModel.hpp",
+        "outputRevision": 68
+    },
+    {
+        "classes": [
+            {
+                "className": "AuthService",
+                "methods": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "login",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "password",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "remember",
+                                "type": "bool"
+                            }
+                        ],
+                        "name": "login",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "login",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "password",
+                                "type": "QString"
+                            }
+                        ],
+                        "isCloned": true,
+                        "name": "login",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "name": "logout",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "restoreSession",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "currentPassword",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "newPassword",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "repeatPassword",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "changePassword",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "newPassword",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "repeatPassword",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "setNewPassword",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "password",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "repeat",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "savePasswordDraft",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "city",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "inviteCode",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "applySchool",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "city",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "school",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "applyWork",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "raw",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "formatInvite",
+                        "returnType": "QString"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "query",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "limit",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "citySuggestions",
+                        "returnType": "QStringList"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "query",
+                                "type": "QString"
+                            }
+                        ],
+                        "isCloned": true,
+                        "name": "citySuggestions",
+                        "returnType": "QStringList"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "city",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "query",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "limit",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "schoolSuggestions",
+                        "returnType": "QStringList"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "city",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "query",
+                                "type": "QString"
+                            }
+                        ],
+                        "isCloned": true,
+                        "name": "schoolSuggestions",
+                        "returnType": "QStringList"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "path",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "setProofPath",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "submitTeacherProof",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "name": "checkTeacherProofStatus",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "contact",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "sendRegistrationCode",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "targetPublicId",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "reason",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "details",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "sendReport",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "message",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "sendSupport",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "name": "pollPhoneCall",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "code",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "completeRegistration",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "password",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "repeat",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "registerWithPassword",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "query",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "limit",
+                                "type": "int"
+                            },
+                            {
+                                "name": "byNickname",
+                                "type": "bool"
+                            }
+                        ],
+                        "name": "searchUsers",
+                        "returnType": "QVariantList"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "query",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "limit",
+                                "type": "int"
+                            }
+                        ],
+                        "isCloned": true,
+                        "name": "searchUsers",
+                        "returnType": "QVariantList"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "query",
+                                "type": "QString"
+                            }
+                        ],
+                        "isCloned": true,
+                        "name": "searchUsers",
+                        "returnType": "QVariantList"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "address",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "alias",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "addContactByAddress",
+                        "returnType": "int"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "publicId",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "addContactByPublicId",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "name": "deleteAccount",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "months",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "setInactiveDeleteMonths",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "targetUserId",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "rememberSearchUser",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "limit",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "searchHistory",
+                        "returnType": "QVariantList"
+                    },
+                    {
+                        "access": "public",
+                        "isCloned": true,
+                        "name": "searchHistory",
+                        "returnType": "QVariantList"
+                    },
+                    {
+                        "access": "public",
+                        "name": "clearSearchHistory",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "limit",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "listAccounts",
+                        "returnType": "QVariantList"
+                    },
+                    {
+                        "access": "public",
+                        "isCloned": true,
+                        "name": "listAccounts",
+                        "returnType": "QVariantList"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "status",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "updateStatusText",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "name": "myProfile",
+                        "returnType": "QVariantMap"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "firstName",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "lastName",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "nickname",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "contact",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "status",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "updateMyProfile",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "sourceUrl",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "setMyAvatar",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "name": "clearMyAvatar",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "name": "syncSelfPrivacy",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "accountCard",
+                        "returnType": "QVariantMap"
+                    },
+                    {
+                        "access": "public",
+                        "name": "acceptTerms",
+                        "returnType": "bool"
+                    }
+                ],
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 0,
+                        "name": "lastError",
+                        "notify": "lastErrorChanged",
+                        "read": "lastError",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 1,
+                        "name": "infoMessage",
+                        "notify": "infoMessageChanged",
+                        "read": "infoMessage",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 2,
+                        "name": "myAvatarUrl",
+                        "notify": "avatarChanged",
+                        "read": "myAvatarUrl",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 3,
+                        "name": "draftRole",
+                        "notify": "draftChanged",
+                        "read": "draftRole",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false,
+                        "write": "setDraftRole"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 4,
+                        "name": "draftFirstName",
+                        "notify": "draftChanged",
+                        "read": "draftFirstName",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false,
+                        "write": "setDraftFirstName"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 5,
+                        "name": "draftLastName",
+                        "notify": "draftChanged",
+                        "read": "draftLastName",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false,
+                        "write": "setDraftLastName"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 6,
+                        "name": "draftCity",
+                        "notify": "draftChanged",
+                        "read": "draftCity",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false,
+                        "write": "setDraftCity"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 7,
+                        "name": "draftInvite",
+                        "notify": "draftChanged",
+                        "read": "draftInvite",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false,
+                        "write": "setDraftInvite"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 8,
+                        "name": "draftClassName",
+                        "notify": "draftChanged",
+                        "read": "draftClassName",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 9,
+                        "name": "draftSchoolName",
+                        "notify": "draftChanged",
+                        "read": "draftSchoolName",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false,
+                        "write": "setDraftSchoolName"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 10,
+                        "name": "draftContactValue",
+                        "notify": "draftChanged",
+                        "read": "draftContactValue",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 11,
+                        "name": "proofFileName",
+                        "notify": "draftChanged",
+                        "read": "proofFileName",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 12,
+                        "name": "teacherApproved",
+                        "notify": "draftChanged",
+                        "read": "teacherApproved",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 13,
+                        "name": "codeSent",
+                        "notify": "draftChanged",
+                        "read": "codeSent",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 14,
+                        "name": "lastDevCode",
+                        "notify": "infoMessageChanged",
+                        "read": "lastDevCode",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 15,
+                        "name": "callPhone",
+                        "notify": "draftChanged",
+                        "read": "callPhone",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 16,
+                        "name": "callPhoneAlt",
+                        "notify": "draftChanged",
+                        "read": "callPhoneAlt",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 17,
+                        "name": "callConfirmed",
+                        "notify": "draftChanged",
+                        "read": "callConfirmed",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "AuthService",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "lastErrorChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "infoMessageChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "avatarChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "draftChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "loginSucceeded",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "reason",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "loginFailed",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "registered",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "AuthService.hpp",
+        "outputRevision": 68
+    },
+    {
+        "classes": [
+            {
+                "className": "CallService",
+                "methods": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "peerId",
+                                "type": "int"
+                            },
+                            {
+                                "name": "name",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "video",
+                                "type": "bool"
+                            }
+                        ],
+                        "name": "start",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "accept",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "hangup",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "poll",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "toggleMute",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "toggleCamera",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "toggleSpeaker",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "switchCamera",
+                        "returnType": "void"
+                    }
+                ],
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 0,
+                        "name": "state",
+                        "notify": "stateChanged",
+                        "read": "state",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 1,
+                        "name": "video",
+                        "notify": "stateChanged",
+                        "read": "video",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 2,
+                        "name": "peerName",
+                        "notify": "stateChanged",
+                        "read": "peerName",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 3,
+                        "name": "peerAvatar",
+                        "notify": "stateChanged",
+                        "read": "peerAvatar",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 4,
+                        "name": "peerId",
+                        "notify": "stateChanged",
+                        "read": "peerId",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 5,
+                        "name": "clock",
+                        "notify": "clockChanged",
+                        "read": "clock",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 6,
+                        "name": "micLevel",
+                        "notify": "micLevelChanged",
+                        "read": "micLevel",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "qreal",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 7,
+                        "name": "muted",
+                        "notify": "controlsChanged",
+                        "read": "muted",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 8,
+                        "name": "cameraOn",
+                        "notify": "controlsChanged",
+                        "read": "cameraOn",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 9,
+                        "name": "speakerOn",
+                        "notify": "controlsChanged",
+                        "read": "speakerOn",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 10,
+                        "name": "cameraCount",
+                        "notify": "controlsChanged",
+                        "read": "cameraCount",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 11,
+                        "name": "detail",
+                        "notify": "stateChanged",
+                        "read": "detail",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 12,
+                        "name": "incoming",
+                        "notify": "stateChanged",
+                        "read": "incoming",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "CallService",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "stateChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "clockChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "micLevelChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "controlsChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "frameChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            },
+            {
+                "classInfos": [
+                    {
+                        "name": "QML.Element",
+                        "value": "auto"
+                    }
+                ],
+                "className": "CallVideoItem",
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 0,
+                        "name": "call",
+                        "notify": "callChanged",
+                        "read": "call",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QObject*",
+                        "user": false,
+                        "write": "setCall"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 1,
+                        "name": "radius",
+                        "notify": "radiusChanged",
+                        "read": "radius",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "qreal",
+                        "user": false,
+                        "write": "setRadius"
+                    }
+                ],
+                "qualifiedClassName": "CallVideoItem",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "callChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "radiusChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QQuickPaintedItem"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "CallService.hpp",
+        "outputRevision": 68
+    },
+    {
+        "classes": [
+            {
+                "className": "ChatService",
+                "methods": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "id",
+                                "type": "int"
+                            },
+                            {
+                                "name": "group",
+                                "type": "bool"
+                            }
+                        ],
+                        "name": "messageWaiting",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "name": "clearError",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "refreshChats",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "refreshGroups",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "peerId",
+                                "type": "int"
+                            },
+                            {
+                                "name": "peerName",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "openChat",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "groupId",
+                                "type": "int"
+                            },
+                            {
+                                "name": "title",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "openGroup",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "openFavorites",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "refreshMessages",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "visible",
+                                "type": "bool"
+                            }
+                        ],
+                        "name": "setThreadVisible",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "text",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "sendMessage",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "localPath",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "caption",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "sendAttachment",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "localPath",
+                                "type": "QString"
+                            }
+                        ],
+                        "isCloned": true,
+                        "name": "sendAttachment",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "paths",
+                                "type": "QVariantList"
+                            },
+                            {
+                                "name": "caption",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "sendAlbum",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "paths",
+                                "type": "QVariantList"
+                            }
+                        ],
+                        "isCloned": true,
+                        "name": "sendAlbum",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "messageId",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "deleteMessage",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "messageId",
+                                "type": "int"
+                            },
+                            {
+                                "name": "text",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "editMessage",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "messageId",
+                                "type": "int"
+                            },
+                            {
+                                "name": "preview",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "setReplyTo",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "messageId",
+                                "type": "int"
+                            },
+                            {
+                                "name": "text",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "setEditing",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "clearCompose",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "closeChat",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "peerId",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "togglePin",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "title",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "about",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "avatarUrl",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "memberIds",
+                                "type": "QVariantList"
+                            }
+                        ],
+                        "name": "createGroup",
+                        "returnType": "int"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "title",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "about",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "avatarUrl",
+                                "type": "QString"
+                            }
+                        ],
+                        "isCloned": true,
+                        "name": "createGroup",
+                        "returnType": "int"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "title",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "about",
+                                "type": "QString"
+                            }
+                        ],
+                        "isCloned": true,
+                        "name": "createGroup",
+                        "returnType": "int"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "title",
+                                "type": "QString"
+                            }
+                        ],
+                        "isCloned": true,
+                        "name": "createGroup",
+                        "returnType": "int"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "kind",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "sharedWithPeer",
+                        "returnType": "QVariantList"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "on",
+                                "type": "bool"
+                            }
+                        ],
+                        "name": "setTyping",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "peerIsTyping",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "name": "startVoice",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "name": "stopVoice",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "name": "cancelVoice",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "path",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "playFile",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "copyVideoFrame",
+                        "returnType": "QImage"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "path",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "togglePlay",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "path",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "ratio",
+                                "type": "qreal"
+                            }
+                        ],
+                        "name": "seekPlay",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "path",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "voiceFileMs",
+                        "returnType": "int"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "path",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "fileBytes",
+                        "returnType": "QString"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "peerId",
+                                "type": "int"
+                            },
+                            {
+                                "name": "body",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "video",
+                                "type": "bool"
+                            }
+                        ],
+                        "name": "recordCall",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "requestChatSearch",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "peerId",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "peerProfile",
+                        "returnType": "QVariantMap"
+                    },
+                    {
+                        "access": "public",
+                        "name": "groupProfile",
+                        "returnType": "QVariantMap"
+                    },
+                    {
+                        "access": "public",
+                        "name": "listGroupMembers",
+                        "returnType": "QVariantList"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "title",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "about",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "updateGroup",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "avatarUrl",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "setGroupAvatar",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "name": "listInviteCandidates",
+                        "returnType": "QVariantList"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "memberIds",
+                                "type": "QVariantList"
+                            }
+                        ],
+                        "name": "inviteGroupMembers",
+                        "returnType": "int"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "code",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "joinGroup",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "name": "listQuestions",
+                        "returnType": "QVariantList"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "text",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "addQuestion",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "questionId",
+                                "type": "int"
+                            },
+                            {
+                                "name": "text",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "answerQuestion",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "questionId",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "toggleQuestionLike",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "messageId",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "toggleMessageLike",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "reactionChoices",
+                        "returnType": "QStringList"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "messageId",
+                                "type": "int"
+                            },
+                            {
+                                "name": "emoji",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "setMessageReaction",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "messageId",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "messageReaction",
+                        "returnType": "QString"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "messageId",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "myReaction",
+                        "returnType": "QString"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "messageId",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "messageLiked",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "name": "refreshQuestions",
+                        "returnType": "void"
+                    }
+                ],
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 0,
+                        "name": "activePeerId",
+                        "notify": "activePeerChanged",
+                        "read": "activePeerId",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 1,
+                        "name": "activePeerName",
+                        "notify": "activePeerChanged",
+                        "read": "activePeerName",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 2,
+                        "name": "activeIsFavorites",
+                        "notify": "activePeerChanged",
+                        "read": "activeIsFavorites",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 3,
+                        "name": "activeIsGroup",
+                        "notify": "activePeerChanged",
+                        "read": "activeIsGroup",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 4,
+                        "name": "activeGroupId",
+                        "notify": "activePeerChanged",
+                        "read": "activeGroupId",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 5,
+                        "name": "activeGroupMembers",
+                        "notify": "activePeerChanged",
+                        "read": "activeGroupMembers",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 6,
+                        "name": "groupInviteCode",
+                        "notify": "activePeerChanged",
+                        "read": "groupInviteCode",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 7,
+                        "name": "questionsCount",
+                        "notify": "questionsChanged",
+                        "read": "questionsCount",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 8,
+                        "name": "activePeerPublicId",
+                        "notify": "activePeerChanged",
+                        "read": "activePeerPublicId",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 9,
+                        "name": "activePeerStatus",
+                        "notify": "activePeerChanged",
+                        "read": "activePeerStatus",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 10,
+                        "name": "pendingTick",
+                        "notify": "pendingChanged",
+                        "read": "pendingTick",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 11,
+                        "name": "activePeerRole",
+                        "notify": "activePeerChanged",
+                        "read": "activePeerRole",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 12,
+                        "name": "replyToId",
+                        "notify": "composeChanged",
+                        "read": "replyToId",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 13,
+                        "name": "replyPreview",
+                        "notify": "composeChanged",
+                        "read": "replyPreview",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 14,
+                        "name": "editingMessageId",
+                        "notify": "composeChanged",
+                        "read": "editingMessageId",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 15,
+                        "name": "lastError",
+                        "notify": "lastErrorChanged",
+                        "read": "lastError",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 16,
+                        "name": "lastNotice",
+                        "notify": "lastNoticeChanged",
+                        "read": "lastNotice",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 17,
+                        "name": "recording",
+                        "notify": "recordingChanged",
+                        "read": "recording",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 18,
+                        "name": "voiceMs",
+                        "notify": "voiceTick",
+                        "read": "voiceMs",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 19,
+                        "name": "voiceLevel",
+                        "notify": "voiceTick",
+                        "read": "voiceLevel",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "qreal",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 20,
+                        "name": "playing",
+                        "notify": "playbackChanged",
+                        "read": "playing",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 21,
+                        "name": "playMs",
+                        "notify": "playbackChanged",
+                        "read": "playMs",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 22,
+                        "name": "playDurMs",
+                        "notify": "playbackChanged",
+                        "read": "playDurMs",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 23,
+                        "name": "playingPath",
+                        "notify": "playbackChanged",
+                        "read": "playingPath",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "ChatService",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "activePeerChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "lastErrorChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "lastNoticeChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "recordingChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "voiceTick",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "playbackChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "videoFrameChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "messageSent",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "name",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "body",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "incomingMessage",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "composeChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "questionsChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "likesChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "chatSearchRequested",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "pendingChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "ChatService.hpp",
+        "outputRevision": 68
+    },
+    {
+        "classes": [
+            {
+                "className": "GalleryService",
+                "methods": [
+                    {
+                        "access": "public",
+                        "name": "refresh",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "startCamera",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "stopCamera",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "snap",
+                        "returnType": "void"
+                    }
+                ],
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 0,
+                        "name": "photos",
+                        "notify": "libraryChanged",
+                        "read": "photos",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QStringList",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 1,
+                        "name": "videos",
+                        "notify": "libraryChanged",
+                        "read": "videos",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QStringList",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 2,
+                        "name": "files",
+                        "notify": "libraryChanged",
+                        "read": "files",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QStringList",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 3,
+                        "name": "cameraReady",
+                        "notify": "cameraChanged",
+                        "read": "cameraReady",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "GalleryService",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "libraryChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "cameraChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "frameChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "url",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "shotReady",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "text",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "errorChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            },
+            {
+                "classInfos": [
+                    {
+                        "name": "QML.Element",
+                        "value": "auto"
+                    }
+                ],
+                "className": "GalleryPreview",
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 0,
+                        "name": "gallery",
+                        "notify": "galleryChanged",
+                        "read": "gallery",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QObject*",
+                        "user": false,
+                        "write": "setGallery"
+                    }
+                ],
+                "qualifiedClassName": "GalleryPreview",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "galleryChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QQuickPaintedItem"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "GalleryService.hpp",
+        "outputRevision": 68
+    },
+    {
+        "classes": [
+            {
+                "classInfos": [
+                    {
+                        "name": "QML.Element",
+                        "value": "auto"
+                    }
+                ],
+                "className": "GifView",
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 0,
+                        "name": "source",
+                        "notify": "sourceChanged",
+                        "read": "source",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false,
+                        "write": "setSource"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 1,
+                        "name": "playing",
+                        "notify": "playingChanged",
+                        "read": "playing",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false,
+                        "write": "setPlaying"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 2,
+                        "name": "frameWidth",
+                        "notify": "frameUpdated",
+                        "read": "frameWidth",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 3,
+                        "name": "frameHeight",
+                        "notify": "frameUpdated",
+                        "read": "frameHeight",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "GifView",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "sourceChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "playingChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "frameUpdated",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QQuickPaintedItem"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "GifView.hpp",
+        "outputRevision": 68
+    },
+    {
+        "classes": [
+            {
+                "className": "PrefsStore",
+                "methods": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "key",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "getBool",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "key",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "v",
+                                "type": "bool"
+                            }
+                        ],
+                        "name": "setBoolKey",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "key",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "toggleKey",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "key",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "getString",
+                        "returnType": "QString"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "key",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "v",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "setString",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "key",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "getNumber",
+                        "returnType": "double"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "key",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "v",
+                                "type": "double"
+                            }
+                        ],
+                        "name": "setNumber",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "load",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "save",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "clearSearchHistory",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "ownerPublicId",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "targetPublicId",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "isBlocked",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "ownerPublicId",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "targetPublicId",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "name",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "blockUser",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "ownerPublicId",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "targetPublicId",
+                                "type": "QString"
+                            }
+                        ],
+                        "isCloned": true,
+                        "name": "blockUser",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "ownerPublicId",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "targetPublicId",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "unblockUser",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "ownerPublicId",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "listBlocked",
+                        "returnType": "QVariantList"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "ownerPublicId",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "peerId",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "isMuted",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "ownerPublicId",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "peerId",
+                                "type": "int"
+                            },
+                            {
+                                "name": "muted",
+                                "type": "bool"
+                            }
+                        ],
+                        "name": "setMuted",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "ownerPublicId",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "targetPublicId",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "name",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "reason",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "reportUser",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "publicId",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "privacyFor",
+                        "returnType": "QVariantMap"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "publicId",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "key",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "value",
+                                "type": "QVariant"
+                            }
+                        ],
+                        "name": "setPrivacyFor",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "publicId",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "visibleInSearch",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "name": "mediaCacheBytes",
+                        "returnType": "qint64"
+                    },
+                    {
+                        "access": "public",
+                        "name": "clearMediaCache",
+                        "returnType": "int"
+                    },
+                    {
+                        "access": "public",
+                        "name": "mediaAutodownloadAllowed",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "name": "inQuietHours",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "name": "soundGain",
+                        "returnType": "float"
+                    },
+                    {
+                        "access": "public",
+                        "name": "outgoingSoundAllowed",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "name": "incomingSoundAllowed",
+                        "returnType": "bool"
+                    }
+                ],
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 0,
+                        "name": "rememberLogin",
+                        "notify": "changed",
+                        "read": "rememberLogin",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false,
+                        "write": "setRememberLogin"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 1,
+                        "name": "language",
+                        "notify": "changed",
+                        "read": "language",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false,
+                        "write": "setLanguage"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 2,
+                        "name": "accentColor",
+                        "notify": "changed",
+                        "read": "accentColor",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false,
+                        "write": "setAccentColor"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 3,
+                        "name": "bubbleColor",
+                        "notify": "changed",
+                        "read": "bubbleColor",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false,
+                        "write": "setBubbleColor"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 4,
+                        "name": "whoCanWrite",
+                        "notify": "changed",
+                        "read": "whoCanWrite",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false,
+                        "write": "setWhoCanWrite"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 5,
+                        "name": "inactivityPeriod",
+                        "notify": "changed",
+                        "read": "inactivityPeriod",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false,
+                        "write": "setInactivityPeriod"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 6,
+                        "name": "volumeLevel",
+                        "notify": "changed",
+                        "read": "volumeLevel",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false,
+                        "write": "setVolumeLevel"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 7,
+                        "name": "notifSound",
+                        "notify": "changed",
+                        "read": "notifSound",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false,
+                        "write": "setNotifSound"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 8,
+                        "name": "bubbleCorners",
+                        "notify": "changed",
+                        "read": "bubbleCorners",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false,
+                        "write": "setBubbleCorners"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 9,
+                        "name": "fps",
+                        "notify": "changed",
+                        "read": "fps",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false,
+                        "write": "setFps"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 10,
+                        "name": "appIconKey",
+                        "notify": "changed",
+                        "read": "appIconKey",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false,
+                        "write": "setAppIconKey"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 11,
+                        "name": "textScale",
+                        "notify": "changed",
+                        "read": "textScale",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "double",
+                        "user": false,
+                        "write": "setTextScale"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 12,
+                        "name": "chatDim",
+                        "notify": "changed",
+                        "read": "chatDim",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false,
+                        "write": "setChatDim"
+                    }
+                ],
+                "qualifiedClassName": "PrefsStore",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "changed",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "PrefsStore.hpp",
+        "outputRevision": 68
+    },
+    {
+        "classes": [
+            {
+                "className": "Session",
+                "methods": [
+                    {
+                        "access": "public",
+                        "name": "clear",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "save",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "load",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "name": "clearSaved",
+                        "returnType": "void"
+                    }
+                ],
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 0,
+                        "name": "loggedIn",
+                        "notify": "changed",
+                        "read": "loggedIn",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 1,
+                        "name": "userId",
+                        "notify": "changed",
+                        "read": "userId",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 2,
+                        "name": "publicId",
+                        "notify": "changed",
+                        "read": "publicId",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 3,
+                        "name": "displayName",
+                        "notify": "changed",
+                        "read": "displayName",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 4,
+                        "name": "nickname",
+                        "notify": "changed",
+                        "read": "nickname",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 5,
+                        "name": "role",
+                        "notify": "changed",
+                        "read": "role",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 6,
+                        "name": "className",
+                        "notify": "changed",
+                        "read": "className",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 7,
+                        "name": "schoolName",
+                        "notify": "changed",
+                        "read": "schoolName",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "Session",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "changed",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "Session.hpp",
+        "outputRevision": 68
+    },
+    {
+        "classes": [
+            {
+                "classInfos": [
+                    {
+                        "name": "QML.Element",
+                        "value": "auto"
+                    }
+                ],
+                "className": "VideoStage",
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 0,
+                        "name": "source",
+                        "notify": "sourceChanged",
+                        "read": "source",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QObject*",
+                        "user": false,
+                        "write": "setSource"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 1,
+                        "name": "hasFrame",
+                        "notify": "frameUpdated",
+                        "read": "hasFrame",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "VideoStage",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "sourceChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "frameUpdated",
+                        "returnType": "void"
+                    }
+                ],
+                "slots": [
+                    {
+                        "access": "private",
+                        "name": "pullFrame",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QQuickPaintedItem"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "VideoStage.hpp",
+        "outputRevision": 68
+    },
+    {
+        "classes": [
+            {
+                "className": "Database",
+                "object": true,
+                "qualifiedClassName": "Database",
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "Database.hpp",
+        "outputRevision": 68
+    },
+    {
+        "classes": [
+            {
+                "className": "GifDecoder",
+                "object": true,
+                "qualifiedClassName": "GifDecoder",
+                "signals": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "image",
+                                "type": "QImage"
+                            }
+                        ],
+                        "name": "frameReady",
+                        "returnType": "void"
+                    }
+                ],
+                "slots": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "path",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "ticket",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "startFile",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "GifView.cpp",
+        "outputRevision": 68
+    }
+]

@@ -1,0 +1,307 @@
+{
+    "classes": [
+        {
+            "className": "Application",
+            "methods": [
+                {
+                    "access": "public",
+                    "name": "previewIncomingSound",
+                    "returnType": "QString"
+                },
+                {
+                    "access": "public",
+                    "name": "playOutgoingSound",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "applyPresentation",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "listAppIcons",
+                    "returnType": "QVariantList"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "key",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "appIconPath",
+                    "returnType": "QString"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "key",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "setAppIcon",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "path",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "localFileUrl",
+                    "returnType": "QString"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "text",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "copyText",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "action",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "logEvent",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "lines",
+                            "type": "int"
+                        }
+                    ],
+                    "name": "logTail",
+                    "returnType": "QString"
+                },
+                {
+                    "access": "public",
+                    "isCloned": true,
+                    "name": "logTail",
+                    "returnType": "QString"
+                },
+                {
+                    "access": "public",
+                    "name": "startSync",
+                    "returnType": "void"
+                }
+            ],
+            "object": true,
+            "properties": [
+                {
+                    "constant": true,
+                    "designable": true,
+                    "final": false,
+                    "index": 0,
+                    "name": "session",
+                    "read": "session",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "Session*",
+                    "user": false
+                },
+                {
+                    "constant": true,
+                    "designable": true,
+                    "final": false,
+                    "index": 1,
+                    "name": "auth",
+                    "read": "auth",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "AuthService*",
+                    "user": false
+                },
+                {
+                    "constant": true,
+                    "designable": true,
+                    "final": false,
+                    "index": 2,
+                    "name": "chat",
+                    "read": "chat",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "ChatService*",
+                    "user": false
+                },
+                {
+                    "constant": true,
+                    "designable": true,
+                    "final": false,
+                    "index": 3,
+                    "name": "call",
+                    "read": "call",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "CallService*",
+                    "user": false
+                },
+                {
+                    "constant": true,
+                    "designable": true,
+                    "final": false,
+                    "index": 4,
+                    "name": "gallery",
+                    "read": "gallery",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "GalleryService*",
+                    "user": false
+                },
+                {
+                    "constant": true,
+                    "designable": true,
+                    "final": false,
+                    "index": 5,
+                    "name": "prefs",
+                    "read": "prefs",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "PrefsStore*",
+                    "user": false
+                },
+                {
+                    "constant": true,
+                    "designable": true,
+                    "final": false,
+                    "index": 6,
+                    "name": "chats",
+                    "read": "chats",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "ChatListModel*",
+                    "user": false
+                },
+                {
+                    "constant": true,
+                    "designable": true,
+                    "final": false,
+                    "index": 7,
+                    "name": "messages",
+                    "read": "messages",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "MessageListModel*",
+                    "user": false
+                },
+                {
+                    "constant": true,
+                    "designable": true,
+                    "final": false,
+                    "index": 8,
+                    "name": "groups",
+                    "read": "groups",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "GroupListModel*",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 9,
+                    "name": "ready",
+                    "notify": "readyChanged",
+                    "read": "ready",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "bool",
+                    "user": false
+                },
+                {
+                    "constant": true,
+                    "designable": true,
+                    "final": false,
+                    "index": 10,
+                    "name": "fontFamily",
+                    "read": "fontFamily",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 11,
+                    "name": "activeFps",
+                    "notify": "presentationChanged",
+                    "read": "activeFps",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "int",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 12,
+                    "name": "online",
+                    "notify": "onlineChanged",
+                    "read": "online",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "bool",
+                    "user": false
+                }
+            ],
+            "qualifiedClassName": "Application",
+            "signals": [
+                {
+                    "access": "public",
+                    "name": "readyChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "presentationChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "onlineChanged",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QObject"
+                }
+            ]
+        }
+    ],
+    "inputFile": "Application.hpp",
+    "outputRevision": 68
+}

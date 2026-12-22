@@ -1,0 +1,17 @@
+{
+    "classes": [
+        {
+            "className": "Database",
+            "object": true,
+            "qualifiedClassName": "Database",
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QObject"
+                }
+            ]
+        }
+    ],
+    "inputFile": "Database.hpp",
+    "outputRevision": 68
+}

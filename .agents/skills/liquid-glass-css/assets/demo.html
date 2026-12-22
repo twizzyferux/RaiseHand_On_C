@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en" data-glass-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>liquid-glass-css — live demo</title>
+
+  <!--
+    Self-contained demo for the liquid-glass-css skill.
+    The glass MATERIAL comes 100% from the sibling glass.css (single source of
+    truth) — this file only arranges demo content, paints an
+    ambient background, and wires the two interactive morph toggles + the theme
+    switcher. Nothing here re-implements the glass look.
+
+    The inline <svg> at the top of <body> mounts the filter defs that glass.css
+    references by id: #glass-refract (L3 lensing) and #glass-goo (gooey merge).
+    They must exist once per document or those features silently degrade.
+
+    Opens standalone: just double-click it. (glass.css sits beside it.)
+  -->
+  <link rel="stylesheet" href="./glass.css" />
+
+  <style>
+    /* ---------------------------------------------------------------------
+       DEMO CHROME ONLY — page scaffold, the ambient background, and
+       layout. None of this is part of the glass system; it is the stage the
+       glass panels stand on. Real apps bring their own background + reset.
+       ------------------------------------------------------------------- */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body { margin: 0; }
+
+    body {
+      min-height: 100vh;
+      padding: 28px clamp(16px, 4vw, 56px) 80px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: rgb(238 240 245);
+      /* Warm dark base — charcoal. Colored blobs layer on top. */
+      background-color: #14110e;
+      overflow-x: hidden;
+    }
+
+    /* Ambient warm gradient + glowing colored blobs behind everything.
+       backdrop-filter needs something interesting BEHIND the glass to refract;
+       a flat color makes glass look dead. This is the "interesting backdrop". */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: -10;
+      pointer-events: none;
+      background:
+        radial-gradient(42rem 42rem at 12% 8%, rgb(255 122 26 / 0.30), transparent 60%),
+        radial-gradient(38rem 38rem at 88% 14%, rgb(214 64 132 / 0.26), transparent 62%),
+        radial-gradient(46rem 46rem at 78% 96%, rgb(94 84 222 / 0.30), transparent 60%),
+        radial-gradient(40rem 40rem at 8% 88%, rgb(34 158 132 / 0.24), transparent 60%),
+        radial-gradient(120% 120% at 50% 0%, #241c14, #100d0a 70%);
+      animation: ambient-drift 26s ease-in-out infinite alternate;
+    }
+    @keyframes ambient-drift {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to   { transform: translate3d(0, -2.5%, 0) scale(1.06); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ambient { animation: none; }
+    }
+
+    /* On the LIGHT theme, swap the body base + text so glass-on-light is honest. */
+    [data-glass-theme="light"] body {
+      background-color: #e9e4dc;
+      color: rgb(28 26 24);
+    }
+    [data-glass-theme="light"] .ambient {
+      background:
+        radial-gradient(42rem 42rem at 12% 8%, rgb(255 168 90 / 0.55), transparent 60%),
+        radial-gradient(38rem 38rem at 88% 14%, rgb(245 150 190 / 0.5), transparent 62%),
+        radial-gradient(46rem 46rem at 78% 96%, rgb(150 160 245 / 0.5), transparent 60%),
+        radial-gradient(40rem 40rem at 8% 88%, rgb(130 220 200 / 0.5), transparent 60%),
+        radial-gradient(120% 120% at 50% 0%, #f3eee6, #e2dcd2 70%);
+    }
+
+    /* Layout helpers (demo only). */
+    .wrap { max-width: 1100px; margin: 0 auto; }
+
+    /* Apple Liquid Glass stage: a high-frequency "wallpaper" so refraction and
+       reflection actually show (Apple glass reflects the wallpaper; a flat
+       backdrop hides the effect). */
+    .apple-stage {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      min-height: 340px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .wallpaper {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        conic-gradient(from 25deg at 32% 30%, #ff6a3d, #ffd23f, #2bd4a7, #3d7bff, #b14dff, #ff2d78, #ff6a3d),
+        radial-gradient(55% 55% at 78% 72%, #ff2d78, transparent 70%),
+        repeating-linear-gradient(58deg, rgb(255 255 255 / 0.07) 0 7px, transparent 7px 20px);
+      filter: saturate(0.95) brightness(0.8);
+    }
+    .wallpaper-dim {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(160deg, rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.22));
+    }
+    .apple-stage > :not(.wallpaper):not(.wallpaper-dim) { position: relative; z-index: 1; }
+    /* Contrast-on-glass floor: keep foreground legible over the busy wallpaper. */
+    .apple-nav, .apple-card, .apple-btn { text-shadow: 0 1px 2px rgb(0 0 0 / 0.38); }
+    .apple-nav { display: flex; gap: 10px; padding: 8px 10px; border-radius: 999px; align-items: center; }
+    .apple-card { width: 260px; padding: 18px 20px; }
+    .apple-btn { align-self: center; }
+
+    /* Adaptive-vibrancy stage: a drawable canvas backdrop so JS can sample it. */
+    .vib-stage { position: relative; border-radius: 18px; overflow: hidden; min-height: 260px; display: flex; gap: 24px; padding: 24px; align-items: center; }
+    .vib-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+    .vib-card { position: relative; z-index: 1; width: 220px; }
+
+    /* Tier-3 WebGL stage: a drawable canvas backdrop + a GL glass panel over it. */
+    .gl-stage { position: relative; border-radius: 18px; overflow: hidden; min-height: 300px; }
+    .gl-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .gl-panel { position: absolute; left: 26%; top: 18%; border-radius: 24px; cursor: crosshair; }
+
+    .page-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 14px 2px 26px;
+    }
+    .page-head h1 { font-size: 1.5rem; margin: 0; letter-spacing: -0.01em; }
+    .page-head p  { margin: 4px 0 0; opacity: 0.72; font-size: 0.9rem; }
+
+    section { margin: 40px 0; }
+    section > h2 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      opacity: 0.6;
+      margin: 0 0 16px 2px;
+      font-weight: 600;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+
+    /* Demo card internals (the glass MATERIAL is .glass-card from glass.css). */
+    .card-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6; }
+    .card-value { font-size: 1.9rem; font-weight: 650; margin: 6px 0 2px; letter-spacing: -0.01em; }
+    .card-foot  { font-size: 0.82rem; opacity: 0.7; display: flex; align-items: center; gap: 8px; }
+
+    .lvl-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      opacity: 0.85;
+    }
+
+    .nav-brand { font-weight: 700; letter-spacing: 0.02em; margin-right: auto; display: flex; align-items: center; gap: 9px; }
+    .nav-dot { width: 11px; height: 11px; border-radius: 50%; background: rgb(255 122 26); box-shadow: 0 0 12px rgb(255 122 26 / 0.8); }
+
+    /* Buttons / pills / badges in glass.css inherit text color; nothing needed here. */
+    button.glass-button { color: inherit; }
+
+    .muted { opacity: 0.7; font-size: 0.85rem; }
+
+    /* Morph stages — plain (non-glass) tracks the glass pill FLIPs between. */
+    .morph-track {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgb(255 255 255 / 0.04);
+      border: 1px dashed rgb(255 255 255 / 0.14);
+      min-height: 86px;
+    }
+    [data-glass-theme="light"] .morph-track {
+      background: rgb(0 0 0 / 0.04);
+      border-color: rgb(0 0 0 / 0.16);
+    }
+    .morph-slot { display: flex; align-items: center; justify-content: center; min-width: 0; }
+    /* The morphing pill animates via the Web Animations API (FLIP), so we do not
+       declare a CSS transition on transform here — JS owns the tween. */
+    #morphPill { white-space: nowrap; }
+    #morphPill.is-big { padding: 0.7em 1.5em; font-size: 1.05rem; }
+
+    /* Gooey stage — two .glass-goo blobs share a parent that carries #glass-goo.
+       They sit apart by default and translate together on toggle; the gooey
+       filter fuses their silhouettes as they overlap (mercury merge). */
+    .goo-stage {
+      position: relative;
+      height: 150px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: rgb(255 255 255 / 0.04);
+      border: 1px dashed rgb(255 255 255 / 0.14);
+      overflow: hidden;
+    }
+    [data-glass-theme="light"] .goo-stage {
+      background: rgb(0 0 0 / 0.04);
+      border-color: rgb(0 0 0 / 0.16);
+    }
+    /* The filtered group. filter:url(#glass-goo) comes from .glass-goo in glass.css. */
+    .goo-field {
+      position: relative;
+      width: 320px;
+      height: 110px;
+    }
+    .goo-blob {
+      position: absolute;
+      top: 50%;
+      width: 84px;
+      height: 84px;
+      margin-top: -42px;
+      border-radius: 999px;
+      /* A solid warm fill so the gooey alpha-crank has crisp shapes to merge.
+         (Glass tint reads through on the panels above; here we want opaque mass.) */
+      background: radial-gradient(circle at 35% 30%, rgb(255 176 120), rgb(255 122 26));
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+      transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    .goo-blob.left  { left: 36px;  transform: translateX(0); }
+    .goo-blob.right { right: 36px; transform: translateX(0); }
+    /* merged state: slide both toward the center so silhouettes overlap + fuse */
+    .goo-field.is-merged .goo-blob.left  { transform: translateX(58px); }
+    .goo-field.is-merged .goo-blob.right { transform: translateX(-58px); }
+    @media (prefers-reduced-motion: reduce) {
+      .goo-blob { transition: none; }
+    }
+
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .legend { font-size: 0.8rem; opacity: 0.66; max-width: 60ch; line-height: 1.5; }
+
+    /* Modal open/close is driven by a body class the buttons toggle. */
+    body:not(.modal-open) #scrim,
+    body:not(.modal-open) #modal { display: none; }
+  </style>
+</head>
+
+<body>
+  <!-- =====================================================================
+       SVG FILTER DEFS — mounted ONCE. glass.css references these by id.
+       Hidden (0×0, aria-hidden) but must remain in the DOM for the filters
+       to resolve. #glass-refract = L3 backdrop displacement (lensing).
+       #glass-goo = gooey merge (blur -> alpha-crank color matrix).
+       ===================================================================== -->
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <defs>
+      <!-- L3 lensing: fractal noise displaces the backdrop the panel sits over. -->
+      <filter id="glass-refract" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.009 0.013"
+                      numOctaves="2" seed="9" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="32"
+                           xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+
+      <!-- Lens refraction (.glass--lens): a precomputed RADIAL displacement map,
+           set at runtime by the module script below and sized to #lensCard.
+           primitiveUnits=userSpaceOnUse → feImage x/y/width/height are CSS px. -->
+      <filter id="glass-refract-lens" x="0" y="0" width="100%" height="100%"
+              primitiveUnits="userSpaceOnUse">
+        <feImage id="glass-lens-map" result="map" preserveAspectRatio="none"
+                 x="0" y="0" width="300" height="180" />
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="40"
+                           xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+
+      <!-- Gooey merge: heavy blur, then crank alpha to a hard step so
+           overlapping blurred shapes snap into a single fused silhouette. -->
+      <filter id="glass-goo">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur"/>
+        <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="goo"/>
+        <feComposite in="SourceGraphic" in2="goo" operator="atop"/>
+      </filter>
+
+      <!-- .glass--apple CEILING: no-JS barrel refraction (data-URI gradient
+           displacement map) + real chromatic aberration (RGB split). -->
+      <filter id="glass-refract-svg" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+        <feImage result="map" preserveAspectRatio="none"
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cdefs%3E%3ClinearGradient id='x' x1='0' x2='1' y1='0' y2='0'%3E%3Cstop offset='0%25' stop-color='rgb(0,0,0)'/%3E%3Cstop offset='14%25' stop-color='rgb(128,0,0)'/%3E%3Cstop offset='86%25' stop-color='rgb(128,0,0)'/%3E%3Cstop offset='100%25' stop-color='rgb(255,0,0)'/%3E%3C/linearGradient%3E%3ClinearGradient id='y' x1='0' x2='0' y1='0' y2='1'%3E%3Cstop offset='0%25' stop-color='rgb(0,0,0)'/%3E%3Cstop offset='14%25' stop-color='rgb(0,128,0)'/%3E%3Cstop offset='86%25' stop-color='rgb(0,128,0)'/%3E%3Cstop offset='100%25' stop-color='rgb(0,255,0)'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' fill='url(%23x)'/%3E%3Crect width='100' height='100' fill='url(%23y)' style='mix-blend-mode:screen'/%3E%3C/svg%3E" />
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="22" xChannelSelector="R" yChannelSelector="G" result="disp"/>
+        <feColorMatrix in="disp" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="cr"/>
+        <feOffset in="cr" dx="2.8" dy="0" result="cr2"/>
+        <feColorMatrix in="disp" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="cg"/>
+        <feColorMatrix in="disp" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="cb"/>
+        <feOffset in="cb" dx="-2.8" dy="0" result="cb2"/>
+        <feBlend in="cr2" in2="cg" mode="screen" result="crg"/>
+        <feBlend in="crg" in2="cb2" mode="screen"/>
+      </filter>
+
+      <!-- feSpecularLighting rim glint from the element's own alpha (applied to
+           the .glass--apple::after overlay). Static; add <animate> on the
+           fePointLight x for a sweep (SMIL ignores prefers-reduced-motion). -->
+      <filter id="glass-specular" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="bump"/>
+        <feSpecularLighting in="bump" surfaceScale="12" specularConstant="1.3" specularExponent="18" lighting-color="#ffffff" result="spec">
+          <fePointLight x="120" y="-30" z="120"/>
+        </feSpecularLighting>
+        <feComposite in="spec" in2="SourceAlpha" operator="in"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="ambient"></div>
+
+  <div class="wrap">
+
+    <!-- ================================================================= -->
+    <!-- NAV — sticky glass toolbar (.glass-nav). Theme switcher lives here. -->
+    <!-- ================================================================= -->
+    <nav class="glass glass-nav">
+      <span class="nav-brand"><span class="nav-dot"></span> Liquid Glass CSS</span>
+      <button class="glass glass-button glass-pill" type="button" data-active>Overview</button>
+      <button class="glass glass-button glass-pill" type="button">Payments</button>
+      <button class="glass glass-button glass-pill" type="button">Reports</button>
+      <button id="themeBtn" class="glass glass-button glass-button--prominent" type="button">
+        Theme: <span id="themeName">dark</span>
+      </button>
+    </nav>
+
+    <div class="page-head">
+      <div>
+        <h1>liquid-glass-css</h1>
+        <p>Layered frosted glass — every panel below is the same material at a different fidelity level.</p>
+      </div>
+      <span class="glass glass-badge">live demo</span>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- LEVELS — L1 / L2 / L3 side by side. Same .glass-card, stacked levels. -->
+    <!-- ================================================================= -->
+    <section>
+      <h2>Fidelity levels — L1 · L2 · L3</h2>
+      <div class="grid-3">
+        <!-- L1: base material only (blur + tint + rim + elevation). -->
+        <article class="glass glass-card">
+          <div class="lvl-tag">L1 — baseline</div>
+          <div class="card-label">Total Pending</div>
+          <div class="card-value">$12.4K</div>
+          <div class="card-foot"><span class="glass glass-badge">+4.2%</span> production-safe, universal</div>
+        </article>
+
+        <!-- L2: adds specular highlight + inner depth + diagonal sheen. -->
+        <article class="glass glass--l2 glass-card">
+          <div class="lvl-tag">L2 — specular</div>
+          <div class="card-label">Net Volume</div>
+          <div class="card-value">$48.9K</div>
+          <div class="card-foot"><span class="glass glass-badge">+12%</span> pure CSS, cross-browser</div>
+        </article>
+
+        <!-- L3: real backdrop refraction via #glass-refract + travelling sheen.
+             Levels are CUMULATIVE: .glass--l3 builds on top of .glass--l2, so
+             both classes ride alongside the base .glass. No glass--interactive
+             here — the documented level card stays a pure level showcase; the
+             pointer-specular demo lives in its own dedicated card below. -->
+        <article class="glass glass--l2 glass--l3 glass-card">
+          <div class="lvl-tag">L3 — refraction</div>
+          <div class="card-label">Active Users</div>
+          <div class="card-value">9,210</div>
+          <div class="card-foot"><span class="glass glass-badge">live</span> backdrop refraction + travelling sheen</div>
+        </article>
+
+        <!-- INTERACTIVE: dedicated pointer-specular showcase. Composes L2 with
+             glass--interactive — the ::before now LAYERS the radial pointer
+             highlight over the L2 diagonal sheen, so both coexist. -->
+        <article class="glass glass--l2 glass--interactive glass-card">
+          <div class="lvl-tag">Interactive — pointer specular</div>
+          <div class="card-label">Conversion</div>
+          <div class="card-value">3.8%</div>
+          <div class="card-foot"><span class="glass glass-badge">hover</span> hover me — specular tracks the cursor</div>
+        </article>
+      </div>
+      <p class="legend" style="margin-top:14px">
+        L3 backdrop refraction is Chromium-leaning; Safari/Firefox ignore the
+        <code>url()</code> and gracefully fall back to the L2-grade blur — no breakage.
+      </p>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- REFRACTION STYLE — turbulent (noise) vs lens (radial map). -->
+    <!-- ================================================================= -->
+    <section>
+      <h2>Refraction style — turbulent vs lens</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <article class="glass glass--l2 glass--l3 glass-card">
+          <div class="lvl-tag">Turbulent — feTurbulence</div>
+          <div class="card-label">Organic frost</div>
+          <div class="card-value">rippled</div>
+          <div class="card-foot"><span class="glass glass-badge">noise</span> wavy, uniform distortion (ships by default)</div>
+        </article>
+        <article id="lensCard" class="glass glass--l2 glass--lens glass-card">
+          <div class="lvl-tag">Lens — radial map</div>
+          <div class="card-label">Edge lensing</div>
+          <div class="card-value">refracted</div>
+          <div class="card-foot"><span class="glass glass-badge">map</span> bends at the rim, flat centre (iOS-accurate)</div>
+        </article>
+      </div>
+      <p class="legend" style="margin-top:14px">
+        <code>.glass--lens</code> swaps <code>feTurbulence</code> for a precomputed radial
+        displacement map (<code>assets/displacement-map.js</code>), regenerated to match the
+        card's size. Same Chromium-only caveat as L3.
+      </p>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- APPLE LIQUID GLASS — the full recipe over rich content. -->
+    <!-- ================================================================= -->
+    <section>
+      <h2>Apple Liquid Glass — the full recipe</h2>
+      <div class="apple-stage">
+        <div class="wallpaper" aria-hidden="true"></div>
+        <!-- Apple's clear variant REQUIRES a dimming layer for legibility. -->
+        <div class="wallpaper-dim" aria-hidden="true"></div>
+        <nav class="glass glass--clear glass--l3 glass--fresnel apple-nav" aria-label="demo">
+          <span class="glass glass--clear glass--fresnel glass-pill" data-active>Today</span>
+          <span class="glass glass--clear glass--fresnel glass-pill">Library</span>
+          <span class="glass glass--clear glass--fresnel glass-pill">Search</span>
+        </nav>
+        <article class="glass glass--clear glass--apple glass--fresnel apple-card">
+          <div class="lvl-tag">Now playing</div>
+          <div class="card-value">Liquid Glass</div>
+          <div class="card-foot">clear + SVG refraction + chromatic aberration + feSpecularLighting glint — no JS</div>
+        </article>
+        <button class="glass glass--fresnel glass--interactive glass-button glass-button--prominent apple-btn" type="button">Play</button>
+      </div>
+      <p class="legend" style="margin-top:14px">
+        Apple's recipe = <strong>less</strong> blur + more refraction + a bright Fresnel bezel,
+        over rich content. The hero card stacks <code>.glass--clear</code> (thins the frost so
+        light bends instead of scattering) + <code>.glass--apple</code> — the pure-CSS/SVG
+        <strong>ceiling</strong>: a no-JS gradient-map barrel refraction, real chromatic
+        aberration, and a <code>feSpecularLighting</code> glint — + <code>.glass--fresnel</code>
+        for the rim. Zero JavaScript on this card.
+        <!-- Adaptive vibrancy (lighten-over-dark) is the one trait this card can't
+             do — it needs JS to sample the backdrop. See the Tier-2 section below. -->
+      </p>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- ADAPTIVE VIBRANCY (Tier 2) — glass retunes to the backdrop it covers. -->
+    <!-- ================================================================= -->
+    <section>
+      <h2>Adaptive vibrancy — Tier 2 (JS samples the backdrop)</h2>
+      <div class="vib-stage">
+        <canvas id="vibBg" class="vib-bg" width="900" height="260" aria-hidden="true"></canvas>
+        <article class="glass glass--l2 glass-card vib-card" data-vib>
+          <div class="card-value">Dark side</div>
+          <div class="card-foot">light glass + light text — auto</div>
+        </article>
+        <article class="glass glass--l2 glass-card vib-card" data-vib style="margin-left:auto">
+          <div class="card-value">Light side</div>
+          <div class="card-foot">dark glass + dark text — auto</div>
+        </article>
+      </div>
+      <p class="legend" style="margin-top:14px">
+        Each card samples the canvas behind it (<code>glass-vibrancy.js</code>) and flips its
+        tint + text colour for legibility — light glass over the dark half, dark glass over the
+        light half. Needs a <strong>drawable</strong> backdrop (img/canvas/video); it can't read
+        arbitrary DOM (snapshot to a canvas, or use the Tier-3 WebGL path).
+      </p>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- WEBGL GLASS (Tier 3) — per-frame shader refraction, cross-browser. -->
+    <!-- ================================================================= -->
+    <section>
+      <h2>WebGL glass — Tier 3 (per-frame shader, cross-browser)</h2>
+      <div class="gl-stage">
+        <canvas id="glBg" class="gl-bg" width="760" height="300" aria-hidden="true"></canvas>
+        <canvas id="glPanel" class="gl-panel" width="320" height="190"></canvas>
+      </div>
+      <p class="legend" style="margin-top:14px">
+        A fragment shader (<code>glass-webgl.js</code>) refracts + chromatically disperses + lights
+        the canvas behind it, per frame (move the cursor over the panel — the glint follows).
+        Works in <strong>every WebGL browser</strong> (Firefox/Safari too) and over live video — the
+        only path past the Chromium-only <code>url()</code> wall. A reference, not a drop-in: the
+        backdrop must be drawable (img/canvas/video), not arbitrary DOM.
+      </p>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- CONTROLS — buttons, prominent button, pills, badges. -->
+    <!-- ================================================================= -->
+    <section>
+      <h2>Buttons · pills · badges</h2>
+      <div class="row">
+        <button class="glass glass-button" type="button">Secondary</button>
+        <button class="glass glass-button glass-button--prominent" type="button">Primary action</button>
+        <button class="glass glass-button glass--interactive" type="button">Interactive</button>
+        <span class="glass glass-pill">All time</span>
+        <span class="glass glass-pill" data-active>This month</span>
+        <span class="glass glass-pill">Today</span>
+        <span class="glass glass-badge">NEW</span>
+        <span class="glass glass-badge">$12.4K</span>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- MODAL — trigger opens a .glass-modal over a self-blurring .glass-scrim. -->
+    <!-- ================================================================= -->
+    <section>
+      <h2>Modal + scrim</h2>
+      <button id="openModal" class="glass glass-button glass-button--prominent" type="button">
+        Open glass modal
+      </button>
+      <p class="legend" style="margin-top:12px">
+        The scrim carries its own <code>backdrop-filter</code>, so the whole page
+        behind the modal frosts and dims at once.
+      </p>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- MORPHING — matched-geometry (FLIP) + gooey merge. -->
+    <!-- ================================================================= -->
+    <section>
+      <h2>Morphing — matched-geometry (FLIP) · gooey merge</h2>
+      <div class="grid-3" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+
+        <!-- MATCHED-GEOMETRY: one glass pill flows between two slots, growing as it lands
+             in the second. Pure FLIP — measure, invert, play — no framework. -->
+        <div class="stack">
+          <div class="muted">Matched-geometry morph (FLIP)</div>
+          <div class="morph-track" id="morphTrack">
+            <div class="morph-slot" id="slotA">
+              <button id="morphPill" class="glass glass--l2 glass-button glass-pill" type="button">
+                Drag-free morph
+              </button>
+            </div>
+            <div class="morph-slot" id="slotB" aria-hidden="true"></div>
+          </div>
+          <button id="morphBtn" class="glass glass-button" type="button">Toggle position + size</button>
+        </div>
+
+        <!-- GOOEY MERGE: two gooey blobs in a .glass-goo field fuse on toggle. -->
+        <div class="stack">
+          <div class="muted">Gooey merge (#glass-goo)</div>
+          <div class="goo-stage">
+            <div class="glass-goo goo-field" id="gooField">
+              <span class="goo-blob left"></span>
+              <span class="goo-blob right"></span>
+            </div>
+          </div>
+          <button id="gooBtn" class="glass glass-button" type="button">Merge / split</button>
+        </div>
+
+      </div>
+      <p class="legend" style="margin-top:14px">
+        Morphing animates the <em>shape</em> the glass rides on; the material is
+        unchanged. The gooey merge composes an SVG gooey filter — finicky and GPU-costly,
+        so it ships as an advanced, caveated effect.
+      </p>
+    </section>
+
+  </div>
+
+  <!-- Modal markup (hidden until body.modal-open). Lives outside .wrap so the
+       fixed scrim covers the full viewport. -->
+  <div id="scrim" class="glass-scrim"></div>
+  <div id="modal" class="glass glass--l2 glass-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle" style="margin:0 0 10px">Confirm payout</h3>
+    <p style="margin:0 0 18px;opacity:.8;line-height:1.5">
+      Releasing <strong>$12,400</strong> to 3 connected accounts. The blurred
+      backdrop is the scrim doing its own <code>backdrop-filter</code>.
+    </p>
+    <div class="row" style="justify-content:flex-end">
+      <button id="cancelModal" class="glass glass-button" type="button">Cancel</button>
+      <button id="confirmModal" class="glass glass-button glass-button--prominent" type="button">Confirm</button>
+    </div>
+  </div>
+
+  <script>
+    'use strict';
+
+    /* -------------------------------------------------------------------
+       THEME SWITCHER — cycles data-glass-theme on <html>. glass.css reads
+       the attribute and retunes every token; this is the only glue needed.
+       ------------------------------------------------------------------- */
+    const THEMES = ['dark', 'light', 'tinted'];
+    const root = document.documentElement;
+    const themeName = document.getElementById('themeName');
+
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const current = root.getAttribute('data-glass-theme') || 'dark';
+      const next = THEMES[(THEMES.indexOf(current) + 1) % THEMES.length];
+      root.setAttribute('data-glass-theme', next);
+      themeName.textContent = next;
+    });
+
+    /* -------------------------------------------------------------------
+       MODAL — toggle a body class; CSS shows/hides scrim + modal. Scrim
+       click, Cancel, Confirm, and Escape all close it.
+
+       Minimal focus management: on open we remember the opener, then move
+       focus into the modal; on close we restore focus to whatever opened it.
+       NOTE: production needs a full focus trap (keep Tab/Shift+Tab cycling
+       inside the dialog); this demo only handles initial + restored focus.
+       ------------------------------------------------------------------- */
+    const body = document.body;
+    const modalEl = document.getElementById('modal');
+    let modalOpener = null;
+
+    const openModal = () => {
+      modalOpener = document.activeElement;          // remember who opened it
+      body.classList.add('modal-open');
+      // move focus into the modal (Cancel is the safe default target)
+      document.getElementById('cancelModal').focus();
+    };
+    const closeModal = () => {
+      if (!body.classList.contains('modal-open')) return;
+      body.classList.remove('modal-open');
+      // restore focus to the opener, if it is still focusable
+      if (modalOpener && typeof modalOpener.focus === 'function') modalOpener.focus();
+      modalOpener = null;
+    };
+
+    document.getElementById('openModal').addEventListener('click', openModal);
+    document.getElementById('scrim').addEventListener('click', closeModal);
+    document.getElementById('cancelModal').addEventListener('click', closeModal);
+    document.getElementById('confirmModal').addEventListener('click', closeModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    /* -------------------------------------------------------------------
+       POINTER SPECULAR — the vanilla twin of useGlassPointer(). On every
+       .glass--interactive element, write --mx/--my (in %) on pointermove so
+       the radial highlight in glass.css follows the cursor. Skipped entirely
+       when the user prefers reduced motion.
+       ------------------------------------------------------------------- */
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion) {
+      document.querySelectorAll('.glass--interactive').forEach((el) => {
+        el.addEventListener('pointermove', (e) => {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty('--mx', ((e.clientX - r.left) / r.width)  * 100 + '%');
+          el.style.setProperty('--my', ((e.clientY - r.top)  / r.height) * 100 + '%');
+        });
+      });
+    }
+
+    /* -------------------------------------------------------------------
+       MATCHED-GEOMETRY — FLIP morph. Move the glass pill DOM node between two slots,
+       then animate from its previous box to its new one. First-Last-Invert-
+       Play: read first rect, move it (last rect), invert with a transform,
+       then play back to identity. No transition declared in CSS — the Web
+       Animations API owns the tween, so it survives the size change too.
+       ------------------------------------------------------------------- */
+    const morphPill = document.getElementById('morphPill');
+    const slotA = document.getElementById('slotA');
+    const slotB = document.getElementById('slotB');
+    let pillInB = false;
+
+    document.getElementById('morphBtn').addEventListener('click', () => {
+      // FIRST: where is the pill now?
+      const first = morphPill.getBoundingClientRect();
+
+      // LAST: relocate + resize it, then measure the new box.
+      pillInB = !pillInB;
+      (pillInB ? slotB : slotA).appendChild(morphPill);
+      morphPill.classList.toggle('is-big', pillInB);
+      morphPill.textContent = pillInB ? 'Morphed + grown' : 'Drag-free morph';
+      const last = morphPill.getBoundingClientRect();
+
+      if (reduceMotion) return; // honor stillness — instant move, no tween.
+
+      // INVERT: offset + scale so it visually starts where it was.
+      const dx = first.left - last.left;
+      const dy = first.top  - last.top;
+      const sx = first.width  / last.width;
+      const sy = first.height / last.height;
+
+      // PLAY: animate the inverse back to the natural (identity) position.
+      morphPill.animate(
+        [
+          { transformOrigin: 'top left',
+            transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` },
+          { transformOrigin: 'top left', transform: 'translate(0, 0) scale(1, 1)' },
+        ],
+        { duration: 480, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' }
+      );
+    });
+
+    /* -------------------------------------------------------------------
+       GOOEY MERGE. Just toggle a class on the filtered field; the
+       blobs slide together via CSS transform and #glass-goo fuses them.
+       ------------------------------------------------------------------- */
+    const gooField = document.getElementById('gooField');
+    document.getElementById('gooBtn').addEventListener('click', () => {
+      gooField.classList.toggle('is-merged');
+    });
+  </script>
+
+  <!-- Lens refraction map — generated to match #lensCard's size and injected into
+       #glass-refract-lens. Module script (deferred) so it runs after parse. -->
+  <script type="module">
+    import { makeDisplacementMap } from './displacement-map.js';
+
+    const card = document.getElementById('lensCard');
+    const img = document.getElementById('glass-lens-map');
+    function buildLens() {
+      if (!card || !img) return;
+      const r = card.getBoundingClientRect();
+      const w = Math.round(r.width);
+      const h = Math.round(r.height);
+      if (!w || !h) return;
+      const radius = parseFloat(getComputedStyle(card).borderRadius) || 18;
+      const url = makeDisplacementMap({ width: w, height: h, radius, bezel: 28, sign: 1 });
+      img.setAttribute('width', String(w));
+      img.setAttribute('height', String(h));
+      img.setAttribute('href', url);
+      img.setAttributeNS('http://www.w3.org/1999/xlink', 'href', url);
+    }
+    buildLens();
+    // The map is size-specific — rebuild it whenever the card resizes.
+    if (window.ResizeObserver && card) new ResizeObserver(buildLens).observe(card);
+  </script>
+
+  <!-- Tier 2 — useGlassTilt (vanilla): pointer (and gyro) steer the
+       #glass-specular fePointLight so the glint tracks the cursor / tilt. -->
+  <script>
+    (function () {
+      var stage = document.querySelector('.apple-card');
+      var light = document.querySelector('#glass-specular fePointLight');
+      if (!stage || !light) return;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var frame = 0;
+      function place(px, py) {
+        if (frame) return;
+        frame = requestAnimationFrame(function () {
+          frame = 0;
+          light.setAttribute('x', Math.round(px));
+          light.setAttribute('y', Math.round(py));
+        });
+      }
+      stage.addEventListener('pointermove', function (e) {
+        var r = stage.getBoundingClientRect();
+        if (!r.width) return;
+        place(e.clientX - r.left, e.clientY - r.top);
+      });
+      window.addEventListener('deviceorientation', function (e) {
+        var r = stage.getBoundingClientRect();
+        var gx = (e.gamma || 0) / 45, gy = ((e.beta || 0) - 45) / 45;
+        place(r.width * (0.5 + gx * 0.5), r.height * (0.5 + gy * 0.5) - 30);
+      });
+    })();
+  </script>
+
+  <!-- Tier 2 — adaptive vibrancy: paint a drawable canvas backdrop, then each
+       card samples the region behind it and retunes its tint for legibility. -->
+  <script type="module">
+    import { applyVibrancy } from './glass-vibrancy.js';
+    const cv = document.getElementById('vibBg');
+    if (cv) {
+      const ctx = cv.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, cv.width, 0);
+      g.addColorStop(0, '#0a0a12');
+      g.addColorStop(0.5, '#3a2a6a');
+      g.addColorStop(1, '#f3eede');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = 'rgba(255,120,40,0.45)';
+      ctx.beginPath();
+      ctx.arc(cv.width * 0.7, 130, 90, 0, Math.PI * 2);
+      ctx.fill();
+      const apply = () => document.querySelectorAll('[data-vib]').forEach((c) => applyVibrancy(c, cv));
+      apply();
+      window.addEventListener('resize', apply);
+    }
+  </script>
+
+  <!-- Tier 3 — WebGL glass: paint a drawable canvas backdrop, then a shader
+       refracts the slice of it behind the GL panel, per frame. -->
+  <script type="module">
+    import { createWebGLGlass } from './glass-webgl.js';
+    const bg = document.getElementById('glBg');
+    const panel = document.getElementById('glPanel');
+    if (bg && panel) {
+      const ctx = bg.getContext('2d');
+      let g;
+      if (ctx.createConicGradient) {
+        g = ctx.createConicGradient(0.4, bg.width * 0.4, bg.height * 0.5);
+      } else {
+        g = ctx.createLinearGradient(0, 0, bg.width, bg.height);
+      }
+      [[0, '#ff6a3d'], [0.16, '#ffd23f'], [0.33, '#2bd4a7'], [0.5, '#3d7bff'], [0.66, '#b14dff'], [0.83, '#ff2d78'], [1, '#ff6a3d']].forEach(([o, c]) => g.addColorStop(o, c));
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, bg.width, bg.height);
+      ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+      ctx.lineWidth = 2;
+      for (let i = 0; i <= bg.width; i += 26) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, bg.height); ctx.stroke(); }
+      for (let j = 0; j <= bg.height; j += 26) { ctx.beginPath(); ctx.moveTo(0, j); ctx.lineTo(bg.width, j); ctx.stroke(); }
+      const regionOf = () => {
+        const pr = panel.getBoundingClientRect();
+        const br = bg.getBoundingClientRect();
+        return [(pr.left - br.left) / br.width, (pr.top - br.top) / br.height, pr.width / br.width, pr.height / br.height];
+      };
+      let glass = null;
+      try {
+        glass = createWebGLGlass(panel, bg, { region: regionOf(), radius: 24, bezel: 30 });
+      } catch (e) {
+        console.warn('WebGL glass unavailable:', e); // graceful: panel stays blank
+      }
+      panel.addEventListener('pointermove', (e) => {
+        if (!glass) return;
+        const r = panel.getBoundingClientRect();
+        glass.setLight((e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height);
+      });
+      // the region is element-relative — recompute it when the layout reflows
+      window.addEventListener('resize', () => { if (glass) glass.setRegion(regionOf()); });
+    }
+  </script>
+</body>
+</html>

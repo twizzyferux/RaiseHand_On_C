@@ -1,0 +1,17 @@
+{
+    "classes": [
+        {
+            "className": "NoticeBoard",
+            "object": true,
+            "qualifiedClassName": "NoticeBoard",
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QObject"
+                }
+            ]
+        }
+    ],
+    "inputFile": "NoticeBoard.hpp",
+    "outputRevision": 68
+}

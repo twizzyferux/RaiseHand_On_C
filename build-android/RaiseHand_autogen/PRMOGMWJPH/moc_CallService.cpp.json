@@ -1,0 +1,345 @@
+{
+    "classes": [
+        {
+            "className": "CallService",
+            "methods": [
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "peerId",
+                            "type": "int"
+                        },
+                        {
+                            "name": "name",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "video",
+                            "type": "bool"
+                        }
+                    ],
+                    "name": "start",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "accept",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "hangup",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "poll",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "toggleMute",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "toggleCamera",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "toggleSpeaker",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "switchCamera",
+                    "returnType": "void"
+                }
+            ],
+            "object": true,
+            "properties": [
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 0,
+                    "name": "state",
+                    "notify": "stateChanged",
+                    "read": "state",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 1,
+                    "name": "video",
+                    "notify": "stateChanged",
+                    "read": "video",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "bool",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 2,
+                    "name": "peerName",
+                    "notify": "stateChanged",
+                    "read": "peerName",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 3,
+                    "name": "peerAvatar",
+                    "notify": "stateChanged",
+                    "read": "peerAvatar",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 4,
+                    "name": "peerId",
+                    "notify": "stateChanged",
+                    "read": "peerId",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "int",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 5,
+                    "name": "clock",
+                    "notify": "clockChanged",
+                    "read": "clock",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 6,
+                    "name": "micLevel",
+                    "notify": "micLevelChanged",
+                    "read": "micLevel",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "qreal",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 7,
+                    "name": "muted",
+                    "notify": "controlsChanged",
+                    "read": "muted",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "bool",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 8,
+                    "name": "cameraOn",
+                    "notify": "controlsChanged",
+                    "read": "cameraOn",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "bool",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 9,
+                    "name": "speakerOn",
+                    "notify": "controlsChanged",
+                    "read": "speakerOn",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "bool",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 10,
+                    "name": "cameraCount",
+                    "notify": "controlsChanged",
+                    "read": "cameraCount",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "int",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 11,
+                    "name": "detail",
+                    "notify": "stateChanged",
+                    "read": "detail",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 12,
+                    "name": "incoming",
+                    "notify": "stateChanged",
+                    "read": "incoming",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "bool",
+                    "user": false
+                }
+            ],
+            "qualifiedClassName": "CallService",
+            "signals": [
+                {
+                    "access": "public",
+                    "name": "stateChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "clockChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "micLevelChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "controlsChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "frameChanged",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QObject"
+                }
+            ]
+        },
+        {
+            "classInfos": [
+                {
+                    "name": "QML.Element",
+                    "value": "auto"
+                }
+            ],
+            "className": "CallVideoItem",
+            "object": true,
+            "properties": [
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 0,
+                    "name": "call",
+                    "notify": "callChanged",
+                    "read": "call",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QObject*",
+                    "user": false,
+                    "write": "setCall"
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 1,
+                    "name": "radius",
+                    "notify": "radiusChanged",
+                    "read": "radius",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "qreal",
+                    "user": false,
+                    "write": "setRadius"
+                }
+            ],
+            "qualifiedClassName": "CallVideoItem",
+            "signals": [
+                {
+                    "access": "public",
+                    "name": "callChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "radiusChanged",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QQuickPaintedItem"
+                }
+            ]
+        }
+    ],
+    "inputFile": "CallService.hpp",
+    "outputRevision": 68
+}

@@ -1,0 +1,177 @@
+{
+    "classes": [
+        {
+            "className": "GalleryService",
+            "methods": [
+                {
+                    "access": "public",
+                    "name": "refresh",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "startCamera",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "stopCamera",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "snap",
+                    "returnType": "void"
+                }
+            ],
+            "object": true,
+            "properties": [
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 0,
+                    "name": "photos",
+                    "notify": "libraryChanged",
+                    "read": "photos",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QStringList",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 1,
+                    "name": "videos",
+                    "notify": "libraryChanged",
+                    "read": "videos",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QStringList",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 2,
+                    "name": "files",
+                    "notify": "libraryChanged",
+                    "read": "files",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QStringList",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 3,
+                    "name": "cameraReady",
+                    "notify": "cameraChanged",
+                    "read": "cameraReady",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "bool",
+                    "user": false
+                }
+            ],
+            "qualifiedClassName": "GalleryService",
+            "signals": [
+                {
+                    "access": "public",
+                    "name": "libraryChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "cameraChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "frameChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "url",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "shotReady",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "text",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "errorChanged",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QObject"
+                }
+            ]
+        },
+        {
+            "classInfos": [
+                {
+                    "name": "QML.Element",
+                    "value": "auto"
+                }
+            ],
+            "className": "GalleryPreview",
+            "object": true,
+            "properties": [
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 0,
+                    "name": "gallery",
+                    "notify": "galleryChanged",
+                    "read": "gallery",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QObject*",
+                    "user": false,
+                    "write": "setGallery"
+                }
+            ],
+            "qualifiedClassName": "GalleryPreview",
+            "signals": [
+                {
+                    "access": "public",
+                    "name": "galleryChanged",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QQuickPaintedItem"
+                }
+            ]
+        }
+    ],
+    "inputFile": "GalleryService.hpp",
+    "outputRevision": 68
+}

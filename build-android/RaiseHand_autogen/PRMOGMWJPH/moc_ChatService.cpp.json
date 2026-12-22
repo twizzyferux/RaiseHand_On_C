@@ -1,0 +1,1048 @@
+{
+    "classes": [
+        {
+            "className": "ChatService",
+            "methods": [
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "id",
+                            "type": "int"
+                        },
+                        {
+                            "name": "group",
+                            "type": "bool"
+                        }
+                    ],
+                    "name": "messageWaiting",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "name": "clearError",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "refreshChats",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "refreshGroups",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "peerId",
+                            "type": "int"
+                        },
+                        {
+                            "name": "peerName",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "openChat",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "groupId",
+                            "type": "int"
+                        },
+                        {
+                            "name": "title",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "openGroup",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "openFavorites",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "refreshMessages",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "visible",
+                            "type": "bool"
+                        }
+                    ],
+                    "name": "setThreadVisible",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "text",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "sendMessage",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "localPath",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "caption",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "sendAttachment",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "localPath",
+                            "type": "QString"
+                        }
+                    ],
+                    "isCloned": true,
+                    "name": "sendAttachment",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "paths",
+                            "type": "QVariantList"
+                        },
+                        {
+                            "name": "caption",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "sendAlbum",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "paths",
+                            "type": "QVariantList"
+                        }
+                    ],
+                    "isCloned": true,
+                    "name": "sendAlbum",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "messageId",
+                            "type": "int"
+                        }
+                    ],
+                    "name": "deleteMessage",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "messageId",
+                            "type": "int"
+                        },
+                        {
+                            "name": "text",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "editMessage",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "messageId",
+                            "type": "int"
+                        },
+                        {
+                            "name": "preview",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "setReplyTo",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "messageId",
+                            "type": "int"
+                        },
+                        {
+                            "name": "text",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "setEditing",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "clearCompose",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "closeChat",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "peerId",
+                            "type": "int"
+                        }
+                    ],
+                    "name": "togglePin",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "title",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "about",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "avatarUrl",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "memberIds",
+                            "type": "QVariantList"
+                        }
+                    ],
+                    "name": "createGroup",
+                    "returnType": "int"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "title",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "about",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "avatarUrl",
+                            "type": "QString"
+                        }
+                    ],
+                    "isCloned": true,
+                    "name": "createGroup",
+                    "returnType": "int"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "title",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "about",
+                            "type": "QString"
+                        }
+                    ],
+                    "isCloned": true,
+                    "name": "createGroup",
+                    "returnType": "int"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "title",
+                            "type": "QString"
+                        }
+                    ],
+                    "isCloned": true,
+                    "name": "createGroup",
+                    "returnType": "int"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "kind",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "sharedWithPeer",
+                    "returnType": "QVariantList"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "on",
+                            "type": "bool"
+                        }
+                    ],
+                    "name": "setTyping",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "peerIsTyping",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "name": "startVoice",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "name": "stopVoice",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "name": "cancelVoice",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "path",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "playFile",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "copyVideoFrame",
+                    "returnType": "QImage"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "path",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "togglePlay",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "path",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "ratio",
+                            "type": "qreal"
+                        }
+                    ],
+                    "name": "seekPlay",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "path",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "voiceFileMs",
+                    "returnType": "int"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "path",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "fileBytes",
+                    "returnType": "QString"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "peerId",
+                            "type": "int"
+                        },
+                        {
+                            "name": "body",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "video",
+                            "type": "bool"
+                        }
+                    ],
+                    "name": "recordCall",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "requestChatSearch",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "peerId",
+                            "type": "int"
+                        }
+                    ],
+                    "name": "peerProfile",
+                    "returnType": "QVariantMap"
+                },
+                {
+                    "access": "public",
+                    "name": "groupProfile",
+                    "returnType": "QVariantMap"
+                },
+                {
+                    "access": "public",
+                    "name": "listGroupMembers",
+                    "returnType": "QVariantList"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "title",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "about",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "updateGroup",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "avatarUrl",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "setGroupAvatar",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "name": "listInviteCandidates",
+                    "returnType": "QVariantList"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "memberIds",
+                            "type": "QVariantList"
+                        }
+                    ],
+                    "name": "inviteGroupMembers",
+                    "returnType": "int"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "code",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "joinGroup",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "name": "listQuestions",
+                    "returnType": "QVariantList"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "text",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "addQuestion",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "questionId",
+                            "type": "int"
+                        },
+                        {
+                            "name": "text",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "answerQuestion",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "questionId",
+                            "type": "int"
+                        }
+                    ],
+                    "name": "toggleQuestionLike",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "messageId",
+                            "type": "int"
+                        }
+                    ],
+                    "name": "toggleMessageLike",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "reactionChoices",
+                    "returnType": "QStringList"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "messageId",
+                            "type": "int"
+                        },
+                        {
+                            "name": "emoji",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "setMessageReaction",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "messageId",
+                            "type": "int"
+                        }
+                    ],
+                    "name": "messageReaction",
+                    "returnType": "QString"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "messageId",
+                            "type": "int"
+                        }
+                    ],
+                    "name": "myReaction",
+                    "returnType": "QString"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "messageId",
+                            "type": "int"
+                        }
+                    ],
+                    "name": "messageLiked",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "name": "refreshQuestions",
+                    "returnType": "void"
+                }
+            ],
+            "object": true,
+            "properties": [
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 0,
+                    "name": "activePeerId",
+                    "notify": "activePeerChanged",
+                    "read": "activePeerId",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "int",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 1,
+                    "name": "activePeerName",
+                    "notify": "activePeerChanged",
+                    "read": "activePeerName",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 2,
+                    "name": "activeIsFavorites",
+                    "notify": "activePeerChanged",
+                    "read": "activeIsFavorites",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "bool",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 3,
+                    "name": "activeIsGroup",
+                    "notify": "activePeerChanged",
+                    "read": "activeIsGroup",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "bool",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 4,
+                    "name": "activeGroupId",
+                    "notify": "activePeerChanged",
+                    "read": "activeGroupId",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "int",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 5,
+                    "name": "activeGroupMembers",
+                    "notify": "activePeerChanged",
+                    "read": "activeGroupMembers",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "int",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 6,
+                    "name": "groupInviteCode",
+                    "notify": "activePeerChanged",
+                    "read": "groupInviteCode",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 7,
+                    "name": "questionsCount",
+                    "notify": "questionsChanged",
+                    "read": "questionsCount",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "int",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 8,
+                    "name": "activePeerPublicId",
+                    "notify": "activePeerChanged",
+                    "read": "activePeerPublicId",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 9,
+                    "name": "activePeerStatus",
+                    "notify": "activePeerChanged",
+                    "read": "activePeerStatus",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 10,
+                    "name": "pendingTick",
+                    "notify": "pendingChanged",
+                    "read": "pendingTick",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "int",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 11,
+                    "name": "activePeerRole",
+                    "notify": "activePeerChanged",
+                    "read": "activePeerRole",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 12,
+                    "name": "replyToId",
+                    "notify": "composeChanged",
+                    "read": "replyToId",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "int",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 13,
+                    "name": "replyPreview",
+                    "notify": "composeChanged",
+                    "read": "replyPreview",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 14,
+                    "name": "editingMessageId",
+                    "notify": "composeChanged",
+                    "read": "editingMessageId",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "int",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 15,
+                    "name": "lastError",
+                    "notify": "lastErrorChanged",
+                    "read": "lastError",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 16,
+                    "name": "lastNotice",
+                    "notify": "lastNoticeChanged",
+                    "read": "lastNotice",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 17,
+                    "name": "recording",
+                    "notify": "recordingChanged",
+                    "read": "recording",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "bool",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 18,
+                    "name": "voiceMs",
+                    "notify": "voiceTick",
+                    "read": "voiceMs",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "int",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 19,
+                    "name": "voiceLevel",
+                    "notify": "voiceTick",
+                    "read": "voiceLevel",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "qreal",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 20,
+                    "name": "playing",
+                    "notify": "playbackChanged",
+                    "read": "playing",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "bool",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 21,
+                    "name": "playMs",
+                    "notify": "playbackChanged",
+                    "read": "playMs",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "int",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 22,
+                    "name": "playDurMs",
+                    "notify": "playbackChanged",
+                    "read": "playDurMs",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "int",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 23,
+                    "name": "playingPath",
+                    "notify": "playbackChanged",
+                    "read": "playingPath",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                }
+            ],
+            "qualifiedClassName": "ChatService",
+            "signals": [
+                {
+                    "access": "public",
+                    "name": "activePeerChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "lastErrorChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "lastNoticeChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "recordingChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "voiceTick",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "playbackChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "videoFrameChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "messageSent",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "name",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "body",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "incomingMessage",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "composeChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "questionsChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "likesChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "chatSearchRequested",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "pendingChanged",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QObject"
+                }
+            ]
+        }
+    ],
+    "inputFile": "ChatService.hpp",
+    "outputRevision": 68
+}
